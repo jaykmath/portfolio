@@ -28,6 +28,31 @@ const PORTFOLIO = {
   projects: [
     {
       images: [
+        "assets/images/robot_transparent.png",
+        "assets/images/robot_bottom.jpg",
+        "assets/images/CAD_isometric.png",
+        "assets/images/game map vive.png",
+        "assets/images/mcu block diagram.png",
+        "assets/images/power block diagram.png",
+      ],
+      tag: "Robotics",
+      date: "2026",
+      title: "Mechatronics",
+      description:
+        "Designed and built an autonomous competition robot on a single ESP32-S3 — custom chassis, PID drive, and IR beacon, HTC Vive, and time-of-flight sensing. Scored 53 of the 50 targeted points at final checkoff for under $150.",
+      details: [
+        "Designed a compact three-layer acrylic chassis (9.5 x 6.5 x 5.5 in, 3.6 lb) with 3D-printed mounts, and sized the 250:1 gearmotors from a hand torque calculation for the 15° ramp: 3.7 kg·cm needed against 6.0 kg·cm available.",
+        "Redesigned the IR beacon circuit after the competition emitters proved far weaker than the lab ones, adding 101x gain, high-pass and low-pass filtering, and comparator hysteresis. Software edge rejection and a 7-period median then separated the 25 Hz and 662 Hz beacons reliably.",
+        "Mapped the field in Vive coordinates by driving its border while logging position, then saving averaged readings at key points (corners, goals, ramp edges). From these I derived the Vive-to-inch conversion, field boundaries, and goal coordinates the robot navigates to.",
+        "Found that raw Vive readings were often corrupted (x and y swapped), which caused most early navigation failures. Fixed it with a filter combining field-boundary checks, jump rejection, and a median of five readings.",
+        "Developed wall following around the field using three time-of-flight sensors: a PD controller on the side sensor holds the robot 50 to 150 mm from the wall, while the front sensor triggers in-place turns and skips gaps too narrow for the robot to fit.",
+        "Combined sensing modes for autonomous scoring: Vive gives absolute field position (heading is inferred by driving short distances, since one sensor reads position only), time-of-flight confirms distance to walls and goals, and the IR beacon picks the active goal. A priority-ranked state machine arbitrates between them, with per-wheel encoder PID underneath.",
+        "Built a rubber-band-flip scooper on two servos, iterating the geometry after friction against the plywood field walls jammed the first version.",
+      ],
+      tools: ["Embedded C++ (ESP32)", "PID Control", "Analog Circuit Design", "Sensor Fusion", "Vive Localization", "Soldering"],
+    },
+    {
+      images: [
         "assets/images/rev11.jpg",
         "assets/images/rev11_testing.jpg",
         "assets/images/on-track.JPG",
