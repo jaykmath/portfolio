@@ -4,7 +4,7 @@
 
 :root {
   --color-bg: #f3e4cd;
-  --color-bg-alt: #f9f0e0;
+  --color-bg-alt: #faf2e3;
   --color-surface: #fdf8ee;
   --color-surface-hover: #f6ebd8;
   --color-border: #dccbb0;
@@ -15,6 +15,9 @@
   --color-accent-soft: rgba(24, 59, 199, 0.09);
   --color-accent-glow: rgba(24, 59, 199, 0.22);
   --color-blueprint: #3658c6;
+  --color-sand: #e8d3b1;
+  --color-clay: #b04327;
+  --color-on-clay: #f7ead6;
 
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -172,10 +175,20 @@ strong {
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background: rgba(243, 228, 205, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 1px 0 rgba(13, 20, 64, 0.05);
+  background: var(--color-clay);
+  color: var(--color-on-clay);
+}
+
+/* soft fade so the bar sits cleanly on top of the page */
+.site-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 0.6rem;
+  background: linear-gradient(to bottom, rgba(13, 20, 64, 0.1), rgba(13, 20, 64, 0));
+  pointer-events: none;
 }
 
 .nav {
@@ -186,6 +199,7 @@ strong {
 }
 
 .nav-logo {
+  color: var(--color-on-clay);
   font-family: var(--font-mono);
   font-size: 1.25rem;
   font-weight: 500;
@@ -193,7 +207,8 @@ strong {
 }
 
 .nav-logo-accent {
-  color: var(--color-accent);
+  color: var(--color-on-clay);
+  opacity: 0.65;
 }
 
 .nav-menu {
@@ -205,25 +220,29 @@ strong {
 .nav-menu a {
   font-size: 0.925rem;
   font-weight: 500;
-  color: var(--color-text-muted);
-  transition: color var(--transition);
+  color: var(--color-on-clay);
+  opacity: 1;
+  transition: opacity var(--transition);
 }
 
 .nav-menu a:hover,
 .nav-menu a:focus-visible {
-  color: var(--color-text);
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 .nav-resume {
   padding: 0.45rem 1rem !important;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-on-clay);
   border-radius: var(--radius);
-  color: var(--color-text) !important;
+  color: var(--color-on-clay) !important;
 }
 
 .nav-resume:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent) !important;
+  background: var(--color-on-clay);
+  color: var(--color-clay) !important;
+  text-decoration: none !important;
 }
 
 .nav-toggle {
@@ -240,14 +259,14 @@ strong {
   display: block;
   width: 22px;
   height: 2px;
-  background: var(--color-text);
+  background: var(--color-on-clay);
   border-radius: 2px;
   transition: transform var(--transition), opacity var(--transition);
 }
 
 /* Hero */
 .hero {
-  padding: 5rem 0 4rem;
+  padding: 4.5rem 0 1.5rem;
   background: var(--color-bg);
 }
 
@@ -341,11 +360,50 @@ strong {
 
 /* Sections */
 .section {
-  padding: 5rem 0;
+  position: relative;
+  padding: 6rem 0 5rem;
+  background: var(--section-bg, var(--color-bg));
 }
 
+/* Dithered fade: a fine pixel-dither texture (inlined as a mask) in the colour of the section above */
+.section::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 96px;
+  background: var(--section-from, var(--color-bg));
+  -webkit-mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAADACAQAAAC+RVKWAAAEsUlEQVR42u3d0W7jIBAF0Ljq//9y+pg0FVGgA57B5zztjljLi4lzhUTmuN1vAAAE+jIFAAACFgCAgAUAIGABACBgAQAIWAAAAhYAAAIWAICABQAgYAEAIGABAAhYAAACFgCAgAUAgIAFACBgAQAIWAAAjPju/hfH05/vJnA7nq/nS935z3b9qPG99dnXr163Ppdc3w4WAEAwAQsAQMACABCwAAAELAAAxh1OEgEAxLKDBQAgYAEACFgAAAIWAAACFgBAGt+mAKAYPQfVM/cozNYD8SR2sAAABCwAAAELAEDAAgBAwAIASEMvQgBWfNs83Dca76QeDXawAAAELAAAAQsAQMACAEDAAgBIQy/CaNlOalQ/mbJrz7Vd11v151t9/eipp36FHohnndzsZAcLAEDAAgAQsAAABCwAAAQsAIA09CIEoNK31oOTbv8fzzR2sAAABCwAAAELAEDAAgBAwAIASEMvwlX0jKt1fSdxrM+V60fPQXU9B/OMD2IHCwBAwAIAELAAAAQsAAAELACANPQiBNjz7f7gJKO6k33L2cECABCwAAAELAAAAQsAAAELACCN49ffVp4c6b2+8XuPr35SZvb9VL++9aneW2+pPr5X1P2oL/9+sYMFABBMwAIAELAAAAQsAAABCwCAcXoRAuR6Kz84Wal+tZ6GG7GDBQAgYAEACFgAAAIWAAACFgBAGu1ehHqQjdWz3U+2HnZXOyljfsy/HoJ7jJ+tyvyof1y3gwUAEEzAAgAQsAAABCwAAAELAIBxx79O7hD9NObOf7aTm9Xvv/r/1+drj/Hq8+ot5qdufeH70w4WAEAwAQsAQMACABCwAAAELAAAxvX3IlRXV1dXz19vqd6zj3Ppgfhx3Q4WAEAwAQsAQMACABCwAAAELAAAxh0le7TVn/W582l8red1tfXp86Kurr5rj8Kn8XawAACCCVgAAAIWAICABQAgYAEAME4vQnV1dfXK9RY9B1lJj8I/dTtYAADBBCwAAAELAEDAAgAQsAAAGHfs2gMo9f1nu7763vXq68f6r1tvMX7NePVT63awAACCCVgAAAIWAICABQAgYAEAME4vQvU6J4yyXT/biarqz6v6+okaD3wu8YlOO1gAAMEELAAAAQsAQMACABCwAAAYdzjRpq6urq7uBKjx1mds3Q4WAEAwAQsAQMACABCwAAAELAAAxn3Wi7DFiZWc168+3vyY/4rjgbomvD/tYAEABBOwAAAELAAAAQsAQMACAGCcXoTq6urqo/UW42txYjTn+tGLEACAZwIWAICABQAgYAEACFgAAAAAAAAAAAAAAAAAAAAAvNKLUF3POPOjvvv67L3+WeN7Ve+ZWH1+9Ch8y+9gAQAEE7AAAAQsAAABCwBAwAIAAAAAAAAAAAAAAAAAAADgVbubzq49jKLoIWW88cbv+v6BKwv6vPsdLACAYAIWAICABQAgYAEACFgAAAAAAAAAAAAAAAAAAAAAvOrvYqWnWOx4829+PN95zOe588nerM+3/A4WAICABQAgYAEACFgAAAhYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABPfgCZVExc0Vnx4gAAAABJRU5ErkJggg==") var(--dither-x, 0px) 0 / 600px 96px repeat-x;
+  mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAADACAQAAAC+RVKWAAAEsUlEQVR42u3d0W7jIBAF0Ljq//9y+pg0FVGgA57B5zztjljLi4lzhUTmuN1vAAAE+jIFAAACFgCAgAUAIGABACBgAQAIWAAAAhYAAAIWAICABQAgYAEAIGABAAhYAAACFgCAgAUAgIAFACBgAQAIWAAAjPju/hfH05/vJnA7nq/nS935z3b9qPG99dnXr163Ppdc3w4WAEAwAQsAQMACABCwAAAELAAAxh1OEgEAxLKDBQAgYAEACFgAAAIWAAACFgBAGt+mAKAYPQfVM/cozNYD8SR2sAAABCwAAAELAEDAAgBAwAIASEMvQgBWfNs83Dca76QeDXawAAAELAAAAQsAQMACAEDAAgBIQy/CaNlOalQ/mbJrz7Vd11v151t9/eipp36FHohnndzsZAcLAEDAAgAQsAAABCwAAAQsAIA09CIEoNK31oOTbv8fzzR2sAAABCwAAAELAEDAAgBAwAIASEMvwlX0jKt1fSdxrM+V60fPQXU9B/OMD2IHCwBAwAIAELAAAAQsAAAELACANPQiBNjz7f7gJKO6k33L2cECABCwAAAELAAAAQsAAAELACCN49ffVp4c6b2+8XuPr35SZvb9VL++9aneW2+pPr5X1P2oL/9+sYMFABBMwAIAELAAAAQsAAABCwCAcXoRAuR6Kz84Wal+tZ6GG7GDBQAgYAEACFgAAAIWAAACFgBAGu1ehHqQjdWz3U+2HnZXOyljfsy/HoJ7jJ+tyvyof1y3gwUAEEzAAgAQsAAABCwAAAELAIBxx79O7hD9NObOf7aTm9Xvv/r/1+drj/Hq8+ot5qdufeH70w4WAEAwAQsAQMACABCwAAAELAAAxvX3IlRXV1dXz19vqd6zj3Ppgfhx3Q4WAEAwAQsAQMACABCwAAAELAAAxh0le7TVn/W582l8red1tfXp86Kurr5rj8Kn8XawAACCCVgAAAIWAICABQAgYAEAME4vQnV1dfXK9RY9B1lJj8I/dTtYAADBBCwAAAELAEDAAgAQsAAAGHfs2gMo9f1nu7763vXq68f6r1tvMX7NePVT63awAACCCVgAAAIWAICABQAgYAEAME4vQvU6J4yyXT/biarqz6v6+okaD3wu8YlOO1gAAMEELAAAAQsAQMACABCwAAAYdzjRpq6urq7uBKjx1mds3Q4WAEAwAQsAQMACABCwAAAELAAAxn3Wi7DFiZWc168+3vyY/4rjgbomvD/tYAEABBOwAAAELAAAAQsAQMACAGCcXoTq6urqo/UW42txYjTn+tGLEACAZwIWAICABQAgYAEACFgAAAAAAAAAAAAAAAAAAAAAvNKLUF3POPOjvvv67L3+WeN7Ve+ZWH1+9Ch8y+9gAQAEE7AAAAQsAAABCwBAwAIAAAAAAAAAAAAAAAAAAADgVbubzq49jKLoIWW88cbv+v6BKwv6vPsdLACAYAIWAICABQAgYAEACFgAAAAAAAAAAAAAAAAAAAAAvOrvYqWnWOx4829+PN95zOe588nerM+3/A4WAICABQAgYAEACFgAAAhYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABPfgCZVExc0Vnx4gAAAABJRU5ErkJggg==") var(--dither-x, 0px) 0 / 600px 96px repeat-x;
+  pointer-events: none;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+#about {
+  --section-bg: var(--color-sand);
+  --section-from: var(--color-bg);
+  --dither-x: 0px;
+}
+
+#projects {
+  --section-bg: var(--color-bg-alt);
+  --section-from: var(--color-sand);
+  --dither-x: 220px;
+}
+
+#experience {
+  --section-bg: var(--color-sand);
+  --section-from: var(--color-bg-alt);
+  --dither-x: 420px;
+}
+
+
 .section-alt {
-  background: var(--color-bg-alt);
+  background: var(--section-bg);
 }
 
 .section-header {
@@ -942,12 +1000,17 @@ body.modal-open {
 
 /* Footer */
 .site-footer {
-  padding: 2rem 0;
+  --section-from: var(--color-sand);
+  --dither-x: 120px;
+  position: relative;
+  padding: 6.5rem 0 2rem;
   background: var(--color-accent);
   color: var(--color-bg);
 }
 
 .footer-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -1030,8 +1093,8 @@ body.modal-open {
     flex-direction: column;
     gap: 0;
     padding: 1rem;
-    background: var(--color-bg-alt);
-    border-bottom: 1px solid var(--color-border);
+    background: var(--color-clay);
+    border-bottom: 1px solid rgba(13, 20, 64, 0.18);
     box-shadow: var(--shadow);
   }
 
@@ -1042,7 +1105,7 @@ body.modal-open {
   .nav-menu a {
     display: block;
     padding: 0.85rem 0;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid rgba(247, 234, 214, 0.25);
   }
 
   .nav-menu li:last-child a {
@@ -1063,7 +1126,7 @@ body.modal-open {
   }
 
   .section {
-    padding: 3.5rem 0;
+    padding: 6rem 0 3.5rem;
   }
 
   .project-modal {
