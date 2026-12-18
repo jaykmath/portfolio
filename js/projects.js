@@ -48,7 +48,7 @@ const PORTFOLIO = {
         "Coordinated sensing and motion with a priority-ranked state machine, with per-wheel encoder PID control for accurate speed and straight-line driving.",
         "Built a rubber-band-flip scooper on two servos, iterating on geometry to make it reliable during competition",
       ],
-      tools: ["Embedded C++ (ESP32)", "PID Control", "Analog Circuit Design", "Sensor Fusion", "Vive Localization", "Soldering"],
+      tools: ["Embedded C++ (ESP32)", "PID Control", "Analog Circuit Design", "Sensor Fusion", "Soldering"],
     },
     {
       images: [
@@ -65,15 +65,15 @@ const PORTFOLIO = {
       date: "2025–2026",
       title: "REV 11 Mechanical",
       description:
-        "Led 60+ engineers in the design and manufacturing of REV 11. Best team placement in 7 years, including 6th overall in Design at competition. Design completed 1 week ahead of schedule; first drive 2/12/26 — earliest in team history, 170+ miles driven.",
+        "Led 64 engineers in the design and manufacturing of REV 11. Best team placement in 7 years, including 6th overall in Design at competition. Design completed 1 week ahead of schedule; first drive 2/12/26 — earliest in team history, 177 miles driven.",
       details: [
-        "Technical Program Manager for 60+ engineers across 6 subsystems: drivetrain, battery, chassis, aerodynamics, suspension, and vehicle dynamics.",
+        "Technical Product Manager for 64 engineers across 6 subsystems: drivetrain, battery, chassis, aerodynamics, suspension, and vehicle dynamics.",
         "Set the powertrain architecture to prioritize modularity and serviceability, improving long-term vehicle reliability.",
         "Designed critical components across the vehicle, including the cell module enclosure, steering system, drivetrain mounting, and chassis tabs.",
         "Managed electromechanical integration for the powertrain modules, tractive system, wiring harnesses, and 30+ sensors.",
         "Coordinated GD&T, integration, and DFM/DFA reviews in CAD, cutting fabrication time on complex assemblies by 40%.",
       ],
-      tools: ["Technical Program Management", "Electromechanical Design", "Hardware + Sensor Integration", "Battery Design"],
+      tools: ["Technical Product Management", "Electromechanical Design", "Hardware + Sensor Integration", "Battery Design"],
     },
     {
       images: [
@@ -115,7 +115,7 @@ const PORTFOLIO = {
         "Principle engineer for steering, acceleration, braking, and ergonomics. Top 10 in Design at 2025 competition. Decreased chassis mass by 4 lbs through validated ergonomic configuration.",
       details: [
         "Project manager for Driver Systems, covering the cockpit, pedal box, brakes, and steering.",
-        "Designed the cockpit from an in-house mock-up and RAMSIS ergonomics software, introduced to the team for the first time, and quantified the driver CG-vs-mass tradeoff to set the final configuration.",
+        "Designed the cockpit from an in-house mock cockpit and RAMSIS ergonomics software, introduced to the team for the first time, and quantified the driver CG-vs-mass tradeoff to set the final configuration.",
         "Ran structural and thermal FEA on the brake rotors in SolidWorks with dynamic thermal parameters, iterating toward the lightest rotors that wouldn't overheat under maximum conditions.",
         "Designed the full pedal box assembly and validated it with structural analysis to confirm it wouldn't fail under maximum loading.",
         "Machined the entire pedal box assembly in-house (~40 hours on the mill and lathe) and assembled the brake lines, rotors, carbon-fiber seat layup, and pedal box.",
